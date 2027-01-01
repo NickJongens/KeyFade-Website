@@ -85,3 +85,8 @@ header .primary{padding:0 24px}
 @media(min-width:761px){.faqIntro{position:sticky;top:32px}}
 @media(max-width:1000px){.faqMode span{padding:8px;font-size:.85rem}}
 @media(max-width:760px){.faqMode{width:100%}.faqIntro{position:sticky;top:0;z-index:1;background:white;padding:12px 0}#faq{gap:12px}.answers details{scroll-margin-top:170px}}
+
+.cards .msp{position:relative;border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.recommendation{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;color:white;background:var(--violet);padding:6px 16px;border-radius:24px;font-size:.85rem;font-weight:800}
+.cards .msp a{white-space:normal;text-align:center;padding:0 8px}
+@media(max-width:480px){.cards .msp{padding-top:34px}.cards h3{font-size:1.6rem}.cards .msp a{font-size:.94rem}}

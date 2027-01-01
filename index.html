@@ -7,7 +7,7 @@
 <title>KeyFade | Password sharing for IT departments and MSPs</title>
 <meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
 <link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=5"><script src="./site.js?v=8" defer></script>
+<link rel="stylesheet" href="./site.css?v=6"><script src="./site.js?v=9" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
@@ -25,10 +25,10 @@
 <div class="turn">
 <div class="cover"><img src="./key.webp" alt="A violet glass key fading into tiny cubes" width="1536" height="1024" fetchpriority="high">
 <button id="watch" hidden>Play walkthrough</button>
-<a id="openMovie" href="./walkthrough.mp4?v=7" target="_blank" rel="noopener">Open walkthrough</a></div>
+<a id="openMovie" href="./walkthrough.mp4?v=8" target="_blank" rel="noopener">Open walkthrough</a></div>
 <div class="movie" inert>
 <video id="tour" muted playsinline loop preload="none" aria-label="KeyFade password sharing walkthrough" aria-describedby="tourText"></video>
-<p id="tourText" hidden>IT enters a sample secret, moves the expiry slider from 1 Week (7 Days) through 14, 30 and 60 days to 3 Months (90 Days), then returns to 1 Week (7 Days) and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. Alex opens the link, copies the password and saves it in their password manager. Back in KeyFade, Alex selects Delete and confirms deletion.</p>
+<p id="tourText" hidden>IT enters a sample secret, moves the expiry slider from 1 Week (7 Days) through 14, 30 and 60 days to 3 Months (90 Days), then returns to 1 Week (7 Days) and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. The walkthrough switches to Alex’s inbox. Alex opens the link, copies the password and saves it in their password manager. Back in KeyFade, Alex selects Delete and confirms deletion.</p>
 <div class="playback"><button id="toggle" aria-controls="tour">Play</button><progress id="elapsed" aria-label="Walkthrough progress" value="0" max="1"></progress><button id="restart" aria-controls="tour">Replay</button></div>
 </div>
 </div>
@@ -61,12 +61,12 @@
 </section>
 <section id="plans" class="tint"><div class="wrap block">
 <div class="eyebrow">Plans</div><h2>Which plan fits your team?</h2>
-<p>Both plans include a workspace with your branding. Your team can review link activity and revoke access early.</p>
+<p>Both plans include a branded workspace and early link revocation. For client support, we recommend Enterprise / MSP so you can restrict who opens links and review a full year of activity.</p>
 <div class="cards">
-<article><h3>Business</h3><p>For teams handling everyday password resets and new starters.</p><ul><li>30 days of audit logs</li><li>Custom branding</li><li>Revoke links at any time</li></ul><a class="secondary" href="https://provisioning.keyfade.com/?plan=business" referrerpolicy="no-referrer">Choose Business</a></article>
-<article><h3>Enterprise</h3><p>For teams with stricter access and audit requirements.</p><ul><li>365 days of audit logs</li><li>Microsoft Entra SSO</li><li>Separate IP rules for admins, senders and recipients</li></ul><a class="primary" href="https://provisioning.keyfade.com/?plan=enterprise" referrerpolicy="no-referrer">Choose Enterprise</a></article>
+<article><h3>Business</h3><p>For in-house IT teams handling password resets and onboarding new staff.</p><ul><li>30 days of audit logs</li><li>Custom branding</li><li>Revoke links at any time</li></ul><a class="secondary" href="https://provisioning.keyfade.com/?plan=business" referrerpolicy="no-referrer">Choose Business</a></article>
+<article class="msp"><span class="recommendation">Recommended for MSPs</span><h3>Enterprise / MSP</h3><p>For MSPs supporting multiple clients and IT teams that need tighter access controls.</p><ul><li>365 days of audit logs</li><li>Microsoft Entra SSO</li><li>Separate IP rules for admins, senders and recipients</li></ul><a class="primary" href="https://provisioning.keyfade.com/?plan=enterprise" referrerpolicy="no-referrer">Choose Enterprise / MSP</a></article>
 </div>
-<details><summary>Need to automate password sharing?</summary><p>Business includes 1,000 automated links a month and Enterprise includes 10,000. Custom allowances are available on request. Links you create in your browser don’t count towards it.</p></details>
+<details><summary>Need to automate password sharing?</summary><p>Business includes 1,000 automated links a month and Enterprise / MSP includes 10,000. Custom allowances are available on request. Links you create in your browser don’t count towards it.</p></details>
 </div></section>
 <section id="faq" class="wrap block split" aria-labelledby="faqTitle">
 <div class="faqIntro"><div class="eyebrow">FAQ</div><h2 id="faqTitle">Common questions</h2>

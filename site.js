@@ -19,7 +19,7 @@ function setupWalkthrough(){
   const art=$('walkthrough'),video=$('tour'),watch=$('watch'),toggle=$('toggle');
   const cover=art.querySelector('.cover'),movie=art.querySelector('.movie');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const source=['./walkthrough.mp4?v=7','./walkthrough.webm?v=7'];
+  const source=['./walkthrough.mp4?v=8','./walkthrough.webm?v=8'];
   let format=0,shown=false,manual=false,paused=false,loading=false,failed=false;
   let visible=false,timeout,attempt=0;
   video.muted=true;
