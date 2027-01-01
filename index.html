@@ -7,7 +7,7 @@
 <title>KeyFade | Password sharing for IT departments and MSPs</title>
 <meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
 <link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=3"><script src="./site.js?v=7" defer></script>
+<link rel="stylesheet" href="./site.css?v=4"><script src="./site.js?v=8" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
@@ -43,22 +43,20 @@
 </ol>
 <p class="linkNote"><strong>Treat a live link like a password.</strong> Anyone with the full link may be able to open it. Verify the recipient and use a private channel your organisation approves.</p>
 </div></section>
-<section id="security" class="wrap block split">
-<div><div class="eyebrow">Examples</div>
-<h2>What you could send</h2>
-<p>KeyFade creates the link. You write and send the message using your own email or SMS app.</p>
-<p>Here’s how an IT department might welcome a new starter or an MSP might follow up on a client’s support ticket.</p>
-<div class="scenarios" role="group" aria-label="Example messages">
-<button aria-pressed="true" data-case="starter" aria-controls="starter">IT onboarding</button>
-<button aria-pressed="false" data-case="reset" aria-controls="reset">MSP reset</button>
-</div></div>
-<div class="dark" aria-live="polite" aria-atomic="true">
-<article id="starter"><div class="example"><b>Welcome email</b><small>Example</small></div>
-<p>Hi Alex, welcome to the team! Open this link to copy your temporary password.</p>
-<div class="sample">https://app.keyfade.com/<wbr>#v2.Example…</div><small>Example link shortened for display</small></article>
-<article id="reset" hidden><div class="example"><b>Text message</b><small>Example</small></div>
-<p>Hi Sam, it’s Jo from IT support. Here’s the link to the password we discussed on the phone.</p>
-<div class="sample">https://app.keyfade.com/<wbr>#v2.Example…</div><small>Example link shortened for display</small></article>
+<section id="security" class="wrap block">
+<h2>Example messages</h2>
+<p>Paste the full KeyFade link into your own email or text.</p>
+<div class="messages">
+<article>
+<h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Welcome email</h3>
+<p>Hi Alex, welcome to the team! Use this link to copy your temporary password.</p>
+<span>[KeyFade link]</span>
+</article>
+<article>
+<h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H9l-6 4v-5a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4Z M7 9h10M7 13h6"/></svg>Password reset text</h3>
+<p>Hi Sam, it’s Jo from IT support. Here’s the link to your new password.</p>
+<span>[KeyFade link]</span>
+</article>
 </div>
 </section>
 <section id="plans" class="tint"><div class="wrap block">

@@ -14,14 +14,6 @@ $('privacy').onclick=()=>{
   modal.showModal();
 };
 
-const scenarios=document.querySelectorAll('[data-case]');
-for(const button of scenarios)button.onclick=()=>{
-  for(const option of scenarios){
-    option.setAttribute('aria-pressed',String(option===button));
-    $(option.getAttribute('aria-controls')).hidden=option!==button;
-  }
-};
-
 // Start playback directly on a tap, including on devices that defer preloading.
 function setupWalkthrough(){
   const art=$('walkthrough'),video=$('tour'),watch=$('watch'),toggle=$('toggle');
