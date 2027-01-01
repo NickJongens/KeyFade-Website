@@ -7,7 +7,7 @@
 <title>KeyFade | Password sharing for IT departments and MSPs</title>
 <meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
 <link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css"><script src="./site.js" defer></script>
+<link rel="stylesheet" href="./site.css?v=2"><script src="./site.js?v=2" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
@@ -24,7 +24,8 @@
 <div class="art" id="walkthrough">
 <div class="turn">
 <div class="cover"><img src="./key.webp" alt="A violet glass key fading into tiny cubes" width="1536" height="1024" fetchpriority="high">
-<button id="watch" hidden>Play walkthrough</button></div>
+<button id="watch" hidden>Play walkthrough</button>
+<a id="openMovie" href="./walkthrough.mp4" target="_blank" rel="noopener">Open walkthrough</a></div>
 <div class="movie" inert>
 <video id="tour" muted playsinline loop preload="none" aria-label="KeyFade password sharing walkthrough" aria-describedby="tourText"></video>
 <p id="tourText" hidden>In the free app, IT enters a sample password, selects 1 hour and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. Alex opens the link from the email and copies the password in KeyFade.</p>
@@ -62,7 +63,7 @@
 </section>
 <section id="plans" class="tint"><div class="wrap block">
 <div class="eyebrow">Plans</div><h2>Which plan fits your team?</h2>
-<p>Both plans include a workspace with your branding. Your team can review link activity and revoke access early. Choose a plan to continue on provisioning.keyfade.com.</p>
+<p>Both plans include a workspace with your branding. Your team can review link activity and revoke access early.</p>
 <div class="cards">
 <article><h3>Business</h3><p>For teams handling everyday password resets and new starters.</p><ul><li>30 days of link activity</li><li>Custom branding</li><li>Revoke links at any time</li></ul><a class="secondary" href="https://provisioning.keyfade.com/?plan=business" referrerpolicy="no-referrer">Choose Business</a></article>
 <article><h3>Enterprise</h3><p>For teams that need longer records and more control over access.</p><ul><li>365 days of link activity</li><li>Microsoft sign-in options</li><li>Additional access controls</li></ul><a class="primary" href="https://provisioning.keyfade.com/?plan=enterprise" referrerpolicy="no-referrer">Choose Enterprise</a></article>
@@ -82,5 +83,5 @@
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="32" height="32">KeyFade</a><button class="text" id="privacy">Privacy</button><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<template id="policy"><div class="eyebrow">Privacy</div><h2 id="title">What this site collects</h2><p>This site uses no advertising analytics. The hosting provider processes connection information to deliver the site.</p><p>“Try for free” and “Get started” open app.keyfade.com. Use a sample password when trying the app.</p><p>Choosing Business or Enterprise opens provisioning.keyfade.com with your plan selection. This page doesn’t collect your contact details, passwords or payment information.</p></template>
+<template id="policy"><div class="eyebrow">Privacy</div><h2 id="title">What this site collects</h2><p>This site uses no advertising analytics. The hosting provider processes connection information to deliver the site.</p><p>“Try for free” and “Get started” open app.keyfade.com. Use a sample password when trying the app.</p><p>This page doesn’t collect your contact details, passwords or payment information.</p></template>
 </body></html>

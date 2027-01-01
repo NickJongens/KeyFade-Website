@@ -22,78 +22,105 @@ for(const button of scenarios)button.onclick=()=>{
   }
 };
 
-// Keep the poster until it has been fully in view and the first frame is ready.
+// Start playback directly on a tap, including on devices that defer preloading.
 function setupWalkthrough(){
   const art=$('walkthrough'),video=$('tour'),watch=$('watch'),toggle=$('toggle');
   const cover=art.querySelector('.cover'),movie=art.querySelector('.movie');
-  const poster=cover.querySelector("img");
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false,full=false,started=false,turned=false,manual=false,paused=false,timer;
-  const play=()=>video.play().catch(error=>{
-    if(error.name!=='AbortError')paused=true;
-  });
-  function reveal(){
-    if(started||(!manual&&(!full||document.hidden||reduced.matches)))return;
-    started=true;
-    cover.inert=true;
-    movie.inert=false;
-    art.classList.add('show-tour');
-    if(manual)toggle.focus({preventScroll:true});
-    // Ignore hover transitions on the key. Wait only for the card itself.
-    const turn=art.querySelector('.turn');
-    const ready=()=>{
-      turned=true;
-      if(visible&&!document.hidden&&!paused)play();
-    };
-    if(reduced.matches||!turn.getAnimations)ready();
-    else Promise.allSettled(turn.getAnimations().map(a=>a.finished)).then(ready);
+  const source=['./walkthrough.mp4','./walkthrough.webm'];
+  let format=0,shown=false,manual=false,paused=false,loading=false,failed=false;
+  let visible=true,full=false,timer,timeout,attempt=0;
+  video.muted=true;
+  $('openMovie').hidden=true;
+  watch.hidden=false;
+
+  function stop(){
+    ++attempt;
+    clearTimeout(timeout);
+    loading=false;
+    video.pause();
+    watch.textContent='Play walkthrough';
   }
-  function load(){
-    if(!video.hasAttribute('src')){
-      video.preload='auto';
-      video.src='./walkthrough.mp4';
+  function fallback(){
+    stop();
+    if(format+1<source.length){
+      format++;
+      video.removeAttribute('src');
+      if(visible&&!document.hidden&&!paused)play();
+      return;
     }
-    if(video.readyState>=2)reveal();
-    else video.addEventListener('loadeddata',reveal,{once:true});
+    failed=true;
+    art.classList.remove('show-tour');
+    cover.inert=false;
+    movie.inert=true;
+    watch.hidden=true;
+    $('openMovie').hidden=false;
+  }
+  function play(){
+    if(failed||loading||!video.paused)return;
+    const current=++attempt;
+    loading=true;
+    watch.textContent='Loading…';
+    if(!video.hasAttribute('src'))video.src=source[format];
+    timeout=setTimeout(fallback,12000);
+    video.play().then(()=>{
+      if(current!==attempt)return;
+      clearTimeout(timeout);
+      loading=false;
+      if(!shown){
+        shown=true;
+        cover.inert=true;
+        movie.inert=false;
+        art.classList.add('show-tour');
+        if(manual)toggle.focus({preventScroll:true});
+      }
+    }).catch(error=>{
+      if(current!==attempt)return;
+      if(error.name==='NotAllowedError'||error.name==='AbortError'){
+        paused=true;
+        stop();
+      }else fallback();
+    });
   }
   function sync(){
     clearTimeout(timer);
-    if(started){
-      if(!visible||document.hidden)video.pause();
-      else if(turned&&!paused)play();
-    }else if(full&&poster.complete&&!document.hidden&&!reduced.matches){
-      timer=setTimeout(load,1250);
+    if(!visible||document.hidden||(!shown&&!manual&&!full)){
+      stop();
+    }else if(!paused){
+      if(shown||manual)play();
+      else if(full&&!reduced.matches)timer=setTimeout(play,1250);
     }
   }
   video.addEventListener('play',()=>toggle.textContent='Pause');
   video.addEventListener('pause',()=>toggle.textContent='Play');
+  video.addEventListener('error',()=>{if(shown&&!loading&&!failed)fallback()});
   video.addEventListener('timeupdate',()=>{
     $('elapsed').value=video.duration?video.currentTime/video.duration:0;
   });
-  video.addEventListener('error',()=>{
-    art.classList.remove('show-tour');
-    cover.inert=false;movie.inert=true;
-    watch.hidden=true;
-    started=true;paused=true;
-  });
-  watch.hidden=false;
-  watch.onclick=()=>{manual=true;visible=true;clearTimeout(timer);load()};
+  watch.onclick=()=>{
+    clearTimeout(timer);
+    manual=true;
+    paused=false;
+    if(loading)stop();
+    play();
+  };
   toggle.onclick=()=>{
     paused=!video.paused;
-    if(paused)video.pause();else play();
+    if(paused)stop();else play();
   };
   $('restart').onclick=()=>{paused=false;video.currentTime=0;play()};
-  if(!('IntersectionObserver' in window))return;
-  new IntersectionObserver(([entry])=>{
-    visible=entry.intersectionRatio>0;
-    full=entry.intersectionRatio>=1;
-    sync();
-  },{threshold:[0,1]}).observe(art);
-  poster.addEventListener('load',sync);
-  poster.addEventListener('error',sync);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      visible=entry.isIntersecting;
+      // Allow for fractional CSS pixels at the edge of a mobile viewport.
+      full=entry.intersectionRatio>=0.999;
+      sync();
+    },{threshold:[0,0.999]}).observe(art);
+  }
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',()=>{
-    if(reduced.matches&&started){paused=true;video.pause()}
+    if(reduced.matches){paused=true;stop()}
     sync();
   });
 }
