@@ -27,9 +27,9 @@ function setupWalkthrough(){
   const art=$('walkthrough'),video=$('tour'),watch=$('watch'),toggle=$('toggle');
   const cover=art.querySelector('.cover'),movie=art.querySelector('.movie');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const source=['./walkthrough.mp4?v=4','./walkthrough.webm?v=4'];
+  const source=['./walkthrough.mp4?v=5','./walkthrough.webm?v=5'];
   let format=0,shown=false,manual=false,paused=false,loading=false,failed=false;
-  let visible=true,full=false,timer,timeout,attempt=0;
+  let visible=false,timeout,attempt=0;
   video.muted=true;
   $('openMovie').hidden=true;
   watch.hidden=false;
@@ -83,13 +83,8 @@ function setupWalkthrough(){
     });
   }
   function sync(){
-    clearTimeout(timer);
-    if(!visible||document.hidden||(!shown&&!manual&&!full)){
-      stop();
-    }else if(!paused){
-      if(shown||manual)play();
-      else if(full&&!reduced.matches)timer=setTimeout(play,1250);
-    }
+    if(!visible||document.hidden)stop();
+    else if(!paused&&(manual||!reduced.matches))play();
   }
   video.addEventListener('play',()=>toggle.textContent='Pause');
   video.addEventListener('pause',()=>toggle.textContent='Play');
@@ -98,7 +93,6 @@ function setupWalkthrough(){
     $('elapsed').value=video.duration?video.currentTime/video.duration:0;
   });
   watch.onclick=()=>{
-    clearTimeout(timer);
     manual=true;
     paused=false;
     if(loading)stop();
@@ -113,10 +107,10 @@ function setupWalkthrough(){
     new IntersectionObserver(entries=>{
       const entry=entries[entries.length-1];
       visible=entry.isIntersecting;
-      // Allow for fractional CSS pixels at the edge of a mobile viewport.
-      full=entry.intersectionRatio>=0.999;
       sync();
-    },{threshold:[0,0.999]}).observe(art);
+    }).observe(art);
+  }else{
+    visible=true;
   }
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',()=>{

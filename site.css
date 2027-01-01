@@ -51,5 +51,5 @@ header .primary{padding:0 24px}
 .playback progress::-webkit-progress-value{background:var(--violet)}
 .playback progress::-moz-progress-bar{background:var(--violet)}
 @media(prefers-reduced-motion:no-preference){
-  .cover,.movie{transition:transform .72s cubic-bezier(.65,0,.35,1)}
+  .cover,.movie{transition:transform .4s cubic-bezier(.65,0,.35,1)}
 }
