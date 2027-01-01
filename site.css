@@ -69,3 +69,19 @@ header .primary{padding:0 24px}
 @media(prefers-reduced-motion:no-preference){
   .cover,.movie{transition:transform .4s cubic-bezier(.65,0,.35,1)}
 }
+
+/* Keep the same open questions when the reader switches answer styles. */
+.faqMode{display:inline-flex;border:1px solid var(--line);background:var(--tint);border-radius:14px;padding:4px;margin:6px 0 0;max-width:100%;min-width:0}
+.faqMode legend,.faqMode input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0;padding:0}
+.faqMode label{display:flex;cursor:pointer;flex:1 1 auto}
+.faqMode span{width:100%;display:grid;place-items:center;min-height:44px;text-align:center;border-radius:10px;padding:9px 14px;font-size:.9rem;font-weight:750;color:var(--muted)}
+.faqMode input:checked+span{background:var(--violet);color:white}
+.faqMode input:focus-visible+span{outline:3px solid #9882fb;outline-offset:2px}
+.answers .technical{display:none}
+#faq:has([value=technical]:checked) .technical{display:block}
+#faq:has([value=technical]:checked) .overview{display:none}
+.answers p+p{margin-top:-12px}
+.answers strong{color:var(--ink)}
+@media(min-width:761px){.faqIntro{position:sticky;top:32px}}
+@media(max-width:1000px){.faqMode span{padding:8px;font-size:.85rem}}
+@media(max-width:760px){.faqMode{width:100%}.faqIntro{position:sticky;top:0;z-index:1;background:white;padding:12px 0}#faq{gap:12px}.answers details{scroll-margin-top:170px}}

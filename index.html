@@ -7,7 +7,7 @@
 <title>KeyFade | Password sharing for IT departments and MSPs</title>
 <meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
 <link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=4"><script src="./site.js?v=8" defer></script>
+<link rel="stylesheet" href="./site.css?v=5"><script src="./site.js?v=8" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
@@ -68,15 +68,59 @@
 </div>
 <details><summary>Need to automate password sharing?</summary><p>Business includes 1,000 automated links a month and Enterprise includes 10,000. Custom allowances are available on request. Links you create in your browser don’t count towards it.</p></details>
 </div></section>
-<section id="faq" class="wrap block split"><div><div class="eyebrow">FAQ</div><h2>Common questions</h2></div>
+<section id="faq" class="wrap block split" aria-labelledby="faqTitle">
+<div class="faqIntro"><div class="eyebrow">FAQ</div><h2 id="faqTitle">Common questions</h2>
+<fieldset class="faqMode">
+<legend>Choose an answer style</legend>
+<label><input type="radio" name="faqMode" value="business" autocomplete="off" checked><span>Business overview</span></label>
+<label><input type="radio" name="faqMode" value="technical" autocomplete="off"><span>Technical details</span></label>
+</fieldset></div>
 <div class="answers">
-<details><summary>What does the recipient see?</summary><p>When they open a valid link, KeyFade shows the password, the time remaining and options to copy the password or delete the link. Some workspaces require sign-in first.</p></details>
-<details><summary>What if I send the link to the wrong person?</summary><p>Change the password immediately in the service it belongs to. If you have access to link management, revoke the link and review its activity. An open event alone doesn’t tell you who read it.</p></details>
-<details><summary>Does the password itself expire?</summary><p>Only the KeyFade link expires. Change the password at the original service to invalidate it. Expiry cannot remove copies a recipient has already saved.</p></details>
-<details><summary>Can a link be opened more than once?</summary><p>Yes. Anyone with the complete link may be able to open it until it expires or is revoked, subject to workspace access controls. Share it privately with the intended recipient.</p></details>
-<details><summary>Can KeyFade read my secret?</summary><p>When you share a password in your browser, it’s encrypted before it reaches KeyFade. Some integrations send the password to KeyFade for encryption.</p></details>
-<details><summary>Can we use our existing help desk tools?</summary><p>Compatible help desk tools can create KeyFade links automatically. Keep the password and the full link out of ticket notes.</p></details>
-<details><summary>How do I access my existing workspace?</summary><p>Use the workspace link your organisation gave you. If you don’t have it, ask your IT team.</p></details>
+<details open>
+<summary>Why use a link instead of sending the password?</summary>
+<div class="overview"><p>An email can be forwarded, a text can stay on a phone and a support ticket can be reopened years later. A password typed into any of them stays readable for as long as that copy exists.</p><p>With KeyFade, you send a link that stops working after a set time. For a client reset, record the handover in the ticket and send the link privately to the verified recipient.</p></div>
+<div class="technical"><p>KeyFade encrypts the password in the sender’s browser and generates a URL. You copy the full URL into your own email or messaging app. KeyFade checks the link’s expiry each time someone requests the encrypted content.</p><p>Keep the URL out of shared tickets, logs and notifications. While the link is active, anyone with a complete copy may be able to use it, subject to your workspace’s access rules.</p></div>
+</details>
+<details>
+<summary>What does the recipient need to do?</summary>
+<div class="overview"><p>They open the link in a browser and copy the password. There’s no app to install. If your organisation requires sign-in, they’ll be asked to sign in first.</p><p>Once they’ve saved the password in their password manager, they can select Delete and confirm. That stops anyone else using the same link, even if there’s time left.</p></div>
+<div class="technical"><p>The recipient needs the complete URL, including everything after the # symbol. A truncated link won’t work. On Enterprise, sign-in requirements and network restrictions can also affect access.</p><p>After a successful read, the browser decrypts the password and displays the remaining time. Copy puts the password on the clipboard. Selecting <strong>Delete</strong> and then <strong>Confirm?</strong> revokes the link for everyone.</p></div>
+</details>
+<details>
+<summary>Can a link be opened more than once?</summary>
+<div class="overview"><p>Yes. If a colleague opens the link on their phone, they can open it again on their laptop while it’s still active. Opening or copying the password doesn’t close the link.</p><p>That also means a forwarded link could give someone else access. Verify the recipient, choose the shortest practical duration and delete the link once the handover is complete.</p></div>
+<div class="technical"><p>Current KeyFade links allow repeat reads until expiry or revocation. A successful read doesn’t consume the link or restart the countdown. Each new request remains subject to the workspace’s access rules.</p><p>Enterprise can require Microsoft Entra sign-in for recipients or restrict access by IP. Without those restrictions, treat possession of the full URL as sufficient to retrieve the password.</p></div>
+</details>
+<details>
+<summary>Does the password expire when the link expires?</summary>
+<div class="overview"><p>No. The link controls how long someone can retrieve the password from KeyFade. The password still works at the original service until it’s changed or expires under that service’s own rules.</p><p>For example, if a new starter must change their password at first sign-in, set that requirement in their account. Deleting the link won’t erase copies they’ve already saved.</p></div>
+<div class="technical"><p>The expiry timer starts when KeyFade creates the link. The free app offers durations from 5 minutes to 3 days. Business and Enterprise offer 1, 7, 14, 30, 60 or 90 days.</p><p>Once the link expires or is revoked, KeyFade rejects further reads. This doesn’t rotate the credential, invalidate existing sessions or clear copies in clipboards and password managers.</p></div>
+</details>
+<details>
+<summary>What if I send a link to the wrong person?</summary>
+<div class="overview"><p>Change the password at the original service immediately and revoke the link. If you can’t do both yourself, contact your IT team straight away. Removing the email alone won’t disable the link.</p><p>Follow your organisation’s incident process. An activity record can help establish what happened, but it can’t prove who saw or saved the password.</p></div>
+<div class="technical"><p>Rotate the exposed credential at its source. Open the link and select <strong>Delete</strong> and then <strong>Confirm?</strong>. An authorised administrator can also revoke the link from the workspace. Assess whether existing sessions also need to be signed out.</p><p>Review available audit events against the time the message was sent. Opening the link yourself to delete it can create a read event. Keep the password and full URL out of incident notes.</p></div>
+</details>
+<details>
+<summary>Can KeyFade read the password?</summary>
+<div class="overview"><p>When you use the browser, the password is encrypted on your device before it reaches KeyFade. The full link contains what the recipient needs to unlock it, so send it as carefully as you would the password.</p><p>Some automated tools send the password to KeyFade for encryption. If your policy requires encryption before the password leaves your device, use the browser or an integration that encrypts it locally.</p></div>
+<div class="technical"><p>The browser uses a 256-bit AES-GCM key. It sends the ciphertext and nonce to KeyFade and keeps the decryption key in the URL fragment, the part after #. The recipient’s browser uses that key to decrypt the response.</p><p>The API also supports optional server-side encryption. In that mode KeyFade receives the original secret over HTTPS before encrypting it. Check which mode your integration uses before handling sensitive credentials.</p></div>
+</details>
+<details>
+<summary>What can we check after sharing a link?</summary>
+<div class="overview"><p>On a paid plan, your team can check when a link was created, opened or revoked. That helps an IT department investigate a handover or an MSP follow up on a client’s support request.</p><p>Business retains audit logs for 30 days and Enterprise for 365 days. An opening tells you the link was accessed. It doesn’t tell you whether someone copied the password or successfully signed in.</p></div>
+<div class="technical"><p>Use the link reference and timestamps to correlate creation, read and revocation events. Enterprise also supports optional IP address and browser logging. A read records retrieval. It doesn’t confirm a successful login to the destination service.</p><p>Audit retention is independent of link expiry. For example, an Enterprise link can expire after a day while its audit events remain available for 365 days.</p></div>
+</details>
+<details>
+<summary>Can we use our existing help desk tools?</summary>
+<div class="overview"><p>Your team can start by copying a link into a private message alongside its existing support process. No integration is needed for that. Keep the ticket itself limited to the outcome of the reset.</p><p>Business and Enterprise also support automated link creation for compatible tools. Your existing system still handles delivery. Links created manually in the browser don’t use your automation allowance.</p></div>
+<div class="technical"><p>Compatible tools can create links over HTTPS with a create-only API key. Recipients open the result in a browser. Use a ticket reference for tracking and keep passwords, API keys and complete links out of logs.</p><p>Business includes 1,000 successful API creations per month and Enterprise includes 10,000 by default. The allowance is shared across keys, and hourly limits also apply. Browser-created links don’t count towards the quota.</p></div>
+</details>
+<details>
+<summary>How do I access my existing workspace?</summary>
+<div class="overview"><p>Use the workspace address supplied by your IT team or managed service provider. If you’ve lost it, ask them to resend it. The free app won’t take you to your organisation’s workspace.</p><p>If someone sent you a password, open the original link in their message. You don’t need to choose a plan or sign up on this website.</p></div>
+<div class="technical"><p>To create links, use your organisation’s workspace URL and follow any sign-in prompts. If access is restricted, check that you’re using the expected work account and an approved network.</p><p>To retrieve a password, use the complete link on the original workspace domain. If the link has expired or been deleted, ask the sender for a new one. Changing the domain or signing in again won’t restore it.</p></div>
+</details>
 </div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="32" height="32">KeyFade</a><button class="text" id="privacy">Privacy</button><a href="#top">Back to top ↑</a></div></footer>
