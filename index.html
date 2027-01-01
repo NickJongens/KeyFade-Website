@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KeyFade | Password sharing for IT departments and MSPs</title>
+<meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
+<link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css"><script src="./site.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
+<nav id="nav"><a href="#how">How it works</a><a href="#security">Examples</a><a href="#plans">Plans</a><a href="#faq">FAQ</a></nav>
+<div class="actions"><a class="primary" href="https://app.keyfade.com/" referrerpolicy="no-referrer">Get started</a><button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">☰</button></div>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="pitch"><div class="intro"><i></i> For IT departments and MSPs</div>
+<h1>Share passwords<br> <em>with expiring links.</em></h1>
+<p>Keep passwords out of emails, support tickets and text messages. Choose how long the link lasts, then copy it into your own email or text. Your colleague or client opens it in their browser.</p>
+<div class="actions"><a class="primary" href="https://app.keyfade.com/" referrerpolicy="no-referrer">Try for free</a><a class="secondary" href="#how">How it works</a></div>
+</div>
+<div class="art" id="walkthrough">
+<div class="turn">
+<div class="cover"><img src="./key.webp" alt="A violet glass key fading into tiny cubes" width="1536" height="1024" fetchpriority="high">
+<button id="watch" hidden>Play walkthrough</button></div>
+<div class="movie" inert>
+<video id="tour" muted playsinline loop preload="none" aria-label="KeyFade password sharing walkthrough" aria-describedby="tourText"></video>
+<p id="tourText" hidden>In the free app, IT enters a sample password, selects 1 hour and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. Alex opens the link from the email and copies the password in KeyFade.</p>
+<div class="playback"><button id="toggle" aria-controls="tour">Play</button><progress id="elapsed" aria-label="Walkthrough progress" value="0" max="1"></progress><button id="restart" aria-controls="tour">Replay</button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="how" class="tint"><div class="wrap block">
+<div class="eyebrow">How it works</div><h2>How to share a password</h2>
+<ol class="steps">
+<li><h3>Create a link</h3><p>Paste the password into KeyFade, choose a duration from the slider and select <strong>Generate Link</strong>. The countdown starts when you create the link.</p></li>
+<li><h3>Copy and send the link</h3><p>Select <strong>Copy Link</strong>. Paste the full link into your own email or messaging app, check the recipient and send it privately.</p></li>
+<li><h3>They copy the password</h3><p>Your colleague or client opens the link in a browser, sees how much time is left and selects <strong>Copy</strong> to copy the password.</p></li>
+</ol>
+<p class="linkNote"><strong>Treat a live link like a password.</strong> Anyone with the full link may be able to open it. Verify the recipient and use a private channel your organisation approves.</p>
+</div></section>
+<section id="security" class="wrap block split">
+<div><div class="eyebrow">Examples</div>
+<h2>What you could send</h2>
+<p>KeyFade creates the link. You write and send the message using your own email or SMS app.</p>
+<p>Here’s how an IT department might welcome a new starter or an MSP might follow up on a client’s support ticket.</p>
+<div class="scenarios" role="group" aria-label="Example messages">
+<button aria-pressed="true" data-case="starter" aria-controls="starter">IT onboarding</button>
+<button aria-pressed="false" data-case="reset" aria-controls="reset">MSP reset</button>
+</div></div>
+<div class="dark" aria-live="polite" aria-atomic="true">
+<article id="starter"><div class="example"><b>Welcome email</b><small>Example</small></div>
+<p>Hi Alex, welcome to the team! Open this link to copy your temporary password.</p>
+<div class="sample">https://app.keyfade.com/<wbr>#v2.Example…</div><small>Example link shortened for display</small></article>
+<article id="reset" hidden><div class="example"><b>Text message</b><small>Example</small></div>
+<p>Hi Sam, it’s Jo from IT support. Here’s the link to the password we discussed on the phone.</p>
+<div class="sample">https://app.keyfade.com/<wbr>#v2.Example…</div><small>Example link shortened for display</small></article>
+</div>
+</section>
+<section id="plans" class="tint"><div class="wrap block">
+<div class="eyebrow">Plans</div><h2>Which plan fits your team?</h2>
+<p>Both plans include a workspace with your branding. Your team can review link activity and revoke access early. Choose a plan to continue on provisioning.keyfade.com.</p>
+<div class="cards">
+<article><h3>Business</h3><p>For teams handling everyday password resets and new starters.</p><ul><li>30 days of link activity</li><li>Custom branding</li><li>Revoke links at any time</li></ul><a class="secondary" href="https://provisioning.keyfade.com/?plan=business" referrerpolicy="no-referrer">Choose Business</a></article>
+<article><h3>Enterprise</h3><p>For teams that need longer records and more control over access.</p><ul><li>365 days of link activity</li><li>Microsoft sign-in options</li><li>Additional access controls</li></ul><a class="primary" href="https://provisioning.keyfade.com/?plan=enterprise" referrerpolicy="no-referrer">Choose Enterprise</a></article>
+</div>
+<details><summary>Need to automate password sharing?</summary><p>Business includes 1,000 automated links a month and Enterprise includes 10,000. Custom allowances are available on request. Links you create in your browser don’t count towards it.</p></details>
+</div></section>
+<section id="faq" class="wrap block split"><div><div class="eyebrow">FAQ</div><h2>Common questions</h2></div>
+<div class="answers">
+<details><summary>What does the recipient see?</summary><p>When they open a valid link, KeyFade shows the password, a Copy button and the time remaining. Some workspaces require sign-in first.</p></details>
+<details><summary>What if I send the link to the wrong person?</summary><p>Change the password immediately in the service it belongs to. If you have access to link management, revoke the link and review its activity. An open event alone doesn’t tell you who read it.</p></details>
+<details><summary>Does the password itself expire?</summary><p>Only the KeyFade link expires. Change the password at the original service to invalidate it. Expiry cannot remove copies a recipient has already saved.</p></details>
+<details><summary>Can a link be opened more than once?</summary><p>Yes. Anyone with the complete link may be able to open it until it expires or is revoked, subject to workspace access controls. Share it privately with the intended recipient.</p></details>
+<details><summary>Can KeyFade read my secret?</summary><p>When you share a password in your browser, it’s encrypted before it reaches KeyFade. Some integrations send the password to KeyFade for encryption.</p></details>
+<details><summary>Can we use our existing help desk tools?</summary><p>Compatible help desk tools can create KeyFade links automatically. Keep the password and the full link out of ticket notes.</p></details>
+<details><summary>How do I access my existing workspace?</summary><p>Use the workspace link your organisation gave you. If you don’t have it, ask your IT team.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="32" height="32">KeyFade</a><button class="text" id="privacy">Privacy</button><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="dialog" aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<template id="policy"><div class="eyebrow">Privacy</div><h2 id="title">What this site collects</h2><p>This site uses no advertising analytics. The hosting provider processes connection information to deliver the site.</p><p>“Try for free” and “Get started” open app.keyfade.com. Use a sample password when trying the app.</p><p>Choosing Business or Enterprise opens provisioning.keyfade.com with your plan selection. This page doesn’t collect your contact details, passwords or payment information.</p></template>
+</body></html>
