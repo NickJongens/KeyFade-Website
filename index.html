@@ -7,7 +7,7 @@
 <title>KeyFade | Password sharing for IT departments and MSPs</title>
 <meta name="description" content="Help your IT department or MSP keep passwords out of email, support tickets and SMS. Create an expiring link and share it with a colleague or client using your own email or messaging app.">
 <link rel="icon" href="./mark.svg"><link rel="preload" href="./font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=3"><script src="./site.js?v=5" defer></script>
+<link rel="stylesheet" href="./site.css?v=3"><script src="./site.js?v=6" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="38" height="38">KeyFade</a>
@@ -25,10 +25,10 @@
 <div class="turn">
 <div class="cover"><img src="./key.webp" alt="A violet glass key fading into tiny cubes" width="1536" height="1024" fetchpriority="high">
 <button id="watch" hidden>Play walkthrough</button>
-<a id="openMovie" href="./walkthrough.mp4?v=5" target="_blank" rel="noopener">Open walkthrough</a></div>
+<a id="openMovie" href="./walkthrough.mp4?v=6" target="_blank" rel="noopener">Open walkthrough</a></div>
 <div class="movie" inert>
 <video id="tour" muted playsinline loop preload="none" aria-label="KeyFade password sharing walkthrough" aria-describedby="tourText"></video>
-<p id="tourText" hidden>IT enters a sample secret, moves the expiry slider from 1 Week (7 Days) through 14, 30 and 60 days to 3 Months (90 Days), then returns to 1 Week (7 Days) and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. Alex opens the link from the email and copies the password in KeyFade.</p>
+<p id="tourText" hidden>IT enters a sample secret, moves the expiry slider from 1 Week (7 Days) through 14, 30 and 60 days to 3 Months (90 Days), then returns to 1 Week (7 Days) and clicks Generate Link. They copy the link, paste it into their own email and send it to Alex. Alex opens the link, copies the password and saves it in their password manager. Back in KeyFade, Alex selects Delete and confirms deletion.</p>
 <div class="playback"><button id="toggle" aria-controls="tour">Play</button><progress id="elapsed" aria-label="Walkthrough progress" value="0" max="1"></progress><button id="restart" aria-controls="tour">Replay</button></div>
 </div>
 </div>
@@ -39,7 +39,7 @@
 <ol class="steps">
 <li><h3>Create a link</h3><p>Paste the password into KeyFade, choose a duration from the slider and select <strong>Generate Link</strong>. The countdown starts when you create the link.</p></li>
 <li><h3>Copy and send the link</h3><p>Select <strong>Copy Link</strong>. Paste the full link into your own email or messaging app, check the recipient and send it privately.</p></li>
-<li><h3>They copy the password</h3><p>Your colleague or client opens the link in a browser, sees how much time is left and selects <strong>Copy</strong> to copy the password.</p></li>
+<li><h3>They save the password</h3><p>Your colleague or client can copy the password into their password manager, then select <strong>Delete</strong> and <strong>Confirm?</strong> in KeyFade to disable the link.</p></li>
 </ol>
 <p class="linkNote"><strong>Treat a live link like a password.</strong> Anyone with the full link may be able to open it. Verify the recipient and use a private channel your organisation approves.</p>
 </div></section>
@@ -72,7 +72,7 @@
 </div></section>
 <section id="faq" class="wrap block split"><div><div class="eyebrow">FAQ</div><h2>Common questions</h2></div>
 <div class="answers">
-<details><summary>What does the recipient see?</summary><p>When they open a valid link, KeyFade shows the password, a Copy button and the time remaining. Some workspaces require sign-in first.</p></details>
+<details><summary>What does the recipient see?</summary><p>When they open a valid link, KeyFade shows the password, the time remaining and options to copy the password or delete the link. Some workspaces require sign-in first.</p></details>
 <details><summary>What if I send the link to the wrong person?</summary><p>Change the password immediately in the service it belongs to. If you have access to link management, revoke the link and review its activity. An open event alone doesn’t tell you who read it.</p></details>
 <details><summary>Does the password itself expire?</summary><p>Only the KeyFade link expires. Change the password at the original service to invalidate it. Expiry cannot remove copies a recipient has already saved.</p></details>
 <details><summary>Can a link be opened more than once?</summary><p>Yes. Anyone with the complete link may be able to open it until it expires or is revoked, subject to workspace access controls. Share it privately with the intended recipient.</p></details>
